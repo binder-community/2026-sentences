@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2026 기획자의 독서 · 올해 우리가 쓴 문장</title>
+<meta property="og:title" content="2026 기획자의 독서">
+<meta property="og:description" content="올해 우리가 쓴 문장">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{
+  --paper:#EFE4D0; --brown:#6B4226; --red:#C8352E; --overprint:#540E07;
+  --b30:color-mix(in srgb,var(--brown) 30%,var(--paper));
+  --b12:color-mix(in srgb,var(--brown) 12%,var(--paper));
+  --r15:color-mix(in srgb,var(--red) 15%,var(--paper));
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .33 0 0 0 0 .2 0 0 0 0 .11 .55 0 0 0 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --f-sans:"Noto Sans KR",sans-serif; --f-mono:"IBM Plex Mono","Noto Sans KR",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--f-sans);font-weight:500;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+.mono{font-family:var(--f-mono)}
+.lbl{font-family:var(--f-mono);font-weight:600;font-size:11px;letter-spacing:.14em;color:var(--brown);text-transform:uppercase}
+@keyframes blink{50%{opacity:0}}
+@keyframes npIn{from{opacity:0;transform:translateY(.6cqw)}to{opacity:1;transform:none}}
+body.screen{background:var(--desk) var(--grain);overflow:hidden;display:grid;place-items:center;transition:background .3s}
+.stage{position:relative;width:min(100vw,calc(100vh*16/9));aspect-ratio:16/9;container-type:inline-size;overflow:hidden;background:var(--desk) var(--grain);color:var(--ink);
+  --mt:4.5cqw;--mx:6cqw;--mb:4cqw}   /* 빔 여백 기준 (12-02): 모든 화면이 위·옆·아래 여백을 이 셋으로만 잡는다 */
+.stage .lbl,.sbar,.lay-end>small,.kw-no,.a-no,.tslide small,.bks small{font-family:var(--f-mono);font-weight:600;font-size:1.1cqw;letter-spacing:.14em;opacity:.7;color:inherit}   /* 화면 맨 위 작은 글씨도 하나로 */
+.layer{position:absolute;inset:0}
+.lay-end{background:var(--desk) var(--grain);color:var(--ink);display:flex;flex-direction:column;padding:var(--mt) var(--mx) var(--mb)}
+.end-lines{position:relative;flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:2.6cqw;padding:2cqw 0 1cqw}
+.eq{}   /* 넘어가는 움직임은 paintEnd 에서 (Web Animations) */
+.eq p{font-weight:700;font-size:calc(2cqw*var(--k,1));line-height:1.45;letter-spacing:-.02em;word-break:keep-all;text-wrap:balance;max-width:27.5em}   /* 폭을 글자 크기(em)로 잡아서, 크게 나올 때와 작아져 위로 올라갈 때 줄 바뀌는 자리가 같게 (27.5em × 3.2cqw = 88cqw = 좌우 여백 안쪽 전체). --k: 한 줄에 조금 넘치는 문장만 글자를 줄여 한 줄로 */
+.eq p.one{white-space:nowrap}
+.eq .sg{white-space:nowrap}
+.eq small{display:block;font-family:var(--f-mono);font-weight:600;font-size:1cqw;letter-spacing:.1em;margin-top:.6cqw;opacity:.7}
+.eq.cur p{font-weight:900;font-size:calc(3.2cqw*var(--k,1));line-height:1.38}
+.eq.cur small{font-size:1.2cqw;display:table;background:color-mix(in srgb,var(--ink) 12%,transparent);opacity:1;padding:0 .5cqw;line-height:1.2}   /* 지금 문장의 이름 줄만 옅은 바탕 (12-05 피드백: c+d, 얄쌍하게) */
+.eq.new{animation:npIn 1.3s .45s both}   /* 앞 줄이 비켜나기 시작한 뒤 아래에서 떠오름 */
+.end-intro{position:absolute;inset:0;z-index:2;background:var(--desk) var(--grain);color:var(--ink);padding:var(--mt) var(--mx) var(--mb);display:grid;grid-template-columns:34cqw 1fr;grid-template-rows:auto 1fr;column-gap:5.4cqw}
+.end-intro .ei-top{grid-column:1/-1;display:flex;justify-content:space-between;font-family:var(--f-mono);font-weight:600;font-size:1.1cqw;letter-spacing:.14em;opacity:.7}
+.end-intro .ei-col{align-self:end;animation:npIn 3s .4s ease-out both}   /* 12-05 피드백: 더 천천히 */
+.end-intro h3{margin:0 0 2cqw;font-weight:900;font-size:3.6cqw;letter-spacing:-.04em;line-height:1.15}
+.end-intro table{border-collapse:separate;border-spacing:0;width:100%;font-family:var(--f-mono);font-weight:600;font-size:1.35cqw;letter-spacing:.06em}
+.end-intro td{border-bottom:.08cqw solid var(--ink);padding:.75cqw 0;vertical-align:top}   /* 줄마다 아랫선을 같이 데리고 나타남 (12-04 피드백) */
+.end-intro tr:first-child td{border-top:.08cqw solid var(--ink)}   /* 독후감 줄만 윗선도 같이 */
+.end-intro tr:last-child td{border-bottom:0}
+.end-intro td:first-child{width:9cqw;color:color-mix(in srgb,var(--ink) 70%,transparent)}   /* 흐린 건 글자만, 선은 옆 칸과 같은 진하기 */
+.end-intro td:last-child{text-align:right}
+.end-intro td.names{font-family:var(--f-sans,inherit);font-weight:500;letter-spacing:0;text-align:right;padding-left:3cqw;line-height:1.6;word-break:keep-all}
+.end-intro td.names .ng{display:grid;grid-template-columns:repeat(5,1fr);column-gap:.8cqw;text-align:left}   /* 이름 24칸 + 마지막 칸 '(24명)' = 25칸 5×5 — 오와 열 맞춤 (12-05 피드백) */
+.end-intro td.names .tot{white-space:nowrap}
+.end-intro .ei-after{align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end;border-left:.08cqw solid currentColor;padding-left:3.4cqw;margin-top:2cqw}
+.end-intro .ei-after p{margin:0 0 1.5cqw;text-align:right;font-weight:700;font-size:2cqw;line-height:1.6;letter-spacing:-.02em;word-break:keep-all}
+.end-intro .ei-after p{color:var(--ink);font-weight:900}   /* 감사 인사: 글자는 바탕 글자색, 빨강은 형광펜으로만 (12-05 피드백: 빨강 글자 위 빨강 음영이라 묻힘) */
+.end-intro .ei-after .hl{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--red) 28%,transparent) 58% 92%,transparent 92%) no-repeat 0 0/0% 100%;transition:background-size 1.6s .9s ease-out}
+.stage[data-theme=dark] .end-intro .ei-after .hl{background-image:linear-gradient(transparent 58%,color-mix(in srgb,var(--red) 60%,transparent) 58% 92%,transparent 92%)}
+.end-intro .ei-after p.on .hl{background-size:100% 100%}
+/* 진행자가 → 누를 때마다 한 문장씩 스르륵 (12-04 피드백). 안 보이는 문장도 자리는 차지해서 글이 밀리지 않음 */
+.end-intro .rv{opacity:0;transition:opacity 1.4s ease}
+.end-intro .rv.on{opacity:1}
+/* 줄글 다 나온 뒤 → 한 번 더: 롤링 시작 전 안내 문구 (12-04 피드백) */
+.end-intro .ei-guide{position:absolute;inset:0;z-index:1;background:var(--desk) var(--grain);padding:var(--mt) var(--mx) var(--mb);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity 1.4s ease}
+.end-intro .ei-guide.on{opacity:1}
+.end-intro .ei-guide .gt{margin:auto 0;max-width:30em;font-weight:900;font-size:3.2cqw;line-height:1.45;letter-spacing:-.03em;word-break:keep-all;text-wrap:balance}
+.end-intro .ei-guide p{margin:0 0 1.2cqw}
+/* 인트로 마지막 문장: 감사 인사와 같은 형광펜이 왼쪽→오른쪽으로 그어짐 (12-05 피드백). 화면이 다 뜬 뒤 마지막 효과로 */
+.end-intro .ei-guide .hl{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--red) 28%,transparent) 58% 92%,transparent 92%) no-repeat 0 0/0% 100%;transition:background-size 2.4s 1.8s ease-out}
+.stage[data-theme=dark] .end-intro .ei-guide .hl{background-image:linear-gradient(transparent 58%,color-mix(in srgb,var(--red) 60%,transparent) 58% 92%,transparent 92%)}
+.end-intro .ei-guide.on .hl{background-size:100% 100%}
+.end-intro .ei-prose{margin:0 0 2.6cqw;font-weight:500;font-size:1.45cqw;line-height:1.85;letter-spacing:-.02em;word-break:keep-all}
+.end-intro .ei-prose .nw{white-space:nowrap}   /* 이름이 줄 첫머리로 혼자 넘어가지 않게 마지막 낱말과 묶음 */
+.end-intro .ei-prose small{font-family:var(--f-mono);font-weight:600;font-size:.82cqw;letter-spacing:.04em;opacity:.6;margin-left:.3em;vertical-align:.35em}   /* 문장마다 쓴 사람 */
+.end-foot{display:flex;justify-content:space-between;align-items:baseline;border-top:.08cqw solid currentColor;padding-top:1.2cqw;font-family:var(--f-mono);font-weight:600;font-size:1.3cqw;letter-spacing:.06em}
+.end-foot span{opacity:.7}   /* 맨 위 '2026 기획자의 독서'와 같은 흐린 글자 (12-05 피드백). 선은 그대로 진하게 */
+.stage{--desk:#EFE4D0;--ink:#540E07;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+body.screen{--desk:#EFE4D0;height:100dvh}
+/* 세로 화면(폰): 16:9 판 대신 화면을 꽉 채우고 글자를 키움. 크기는 그대로 화면 폭(cqw) 기준 */
+@media (orientation:portrait){
+  .stage{width:100vw;height:100dvh;aspect-ratio:auto;--mt:9cqw;--mx:7cqw;--mb:8cqw}
+  .stage .lbl,.lay-end>small{font-size:2.6cqw}
+  .end-lines{gap:5cqw}
+  .eq p{font-size:calc(4.4cqw*var(--k,1));max-width:none}
+  .eq.cur p{font-size:calc(6.2cqw*var(--k,1))}
+  .eq .sg{white-space:normal}   /* 폰 폭에선 한 덩어리가 한 줄보다 긴 문장이 있어서, 덩어리 안에서도 줄을 바꿈(낱말 단위) */
+  .eq small{font-size:2.6cqw;margin-top:1.4cqw}
+  .eq.cur small{font-size:2.9cqw;padding:0 1.2cqw}
+  .end-foot{font-size:2.8cqw;padding-top:2.6cqw;border-top-width:.25cqw}
+  /* 폰 세로 화면엔 기록 표와 줄글이 한 번에 안 들어가서, 같은 자리에 차례로 (표 → 줄글) */
+  .end-intro{display:block;overflow:hidden}
+  .end-intro .ei-top{font-size:2.6cqw}
+  .end-intro .ei-col,.end-intro .ei-after{position:absolute;left:var(--mx);right:var(--mx);top:calc(var(--mt) + 8cqw);bottom:var(--mb);display:flex;flex-direction:column;justify-content:center;transition:filter 1.2s ease}
+  .end-intro.p2 .ei-col,.end-intro:not(.p2) .ei-after{filter:opacity(0)}
+  .end-intro h3{font-size:8cqw;margin-bottom:4cqw}
+  .end-intro table{font-size:3.2cqw}
+  .end-intro td{padding:1.8cqw 0;border-bottom-width:.25cqw}
+  .end-intro tr:first-child td{border-top-width:.25cqw}
+  .end-intro td:first-child{width:22cqw}
+  .end-intro td.names{padding-left:4cqw}
+  .end-intro td.names .ng{grid-template-columns:repeat(4,1fr);column-gap:2cqw}
+  .end-intro .ei-after{border-left:0;padding-left:0;justify-content:flex-end}
+  .end-intro .ei-prose{font-size:3.5cqw;line-height:1.8;margin-bottom:4cqw}
+  .end-intro .ei-prose small{font-size:2.2cqw}
+  .end-intro .ei-after p{font-size:4.4cqw;margin-bottom:0}
+  .end-intro .ei-guide .gt{font-size:6.6cqw}
+  .end-intro .ei-guide p{margin-bottom:4cqw}
+}
+</style>
+</head>
+<body class="screen">
+<div class="stage" id="stage" data-theme="light">
+  <div class="layer lay-end" id="L-end"><div class="end-intro" id="endIntro" hidden></div><small id="endLbl"></small><div class="end-lines" id="endLines"></div><div class="end-foot"><span id="endFoot"></span></div></div>
+</div>
+<script src="quotes.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const END={label:'2026 기획자의 독서',foot:'올해 우리가 쓴 독후감 (총 219편, 399,301자)',
+  // 마무리 인트로: 들어갈 때 먼저 뜨고, → 로 문장 화면으로. 문장 수는 독후감 219편을 마침표·줄바꿈 기준으로 센 추정값
+  colophon:[['독후감','219편'],['문장','7,673개'],['글자','399,301자']],
+  // 함께 쓴 사람: 올해(1~11월) 독후감을 한 편이라도 낸 모든 사람 — 지금은 없는 멤버도 넣음(12-04). 가나다순
+  names:['강세리','김규원','김대건','김도영','김소윤','김연경','김지아','박미완','배수연','배윤주','송수원','신혜숙','안예지','유승선','윤소정','이선희','이주영','이희경','임수빈','전수진','조은별','주훈평','차지현','황인경'],
+  // 마무리 줄글: 멤버 독후감 속 '우리 모임' 이야기를 이어 붙임 (12-04 예지님 확정). [문장, 쓴 사람]
+  prose:[
+    ['우리는 모두 기획자의 독서를 통해 처음 만난 사이라, 2022년 연말 이후의 서로의 모습만 알고 있습니다.','김연경'],
+    ['그런데 기획자의 독서를 만난 뒤의 저는 그전과 조금씩 다른 사람이 된 것 같습니다.','송수원'],
+    ['서로의 생각과 고민을 편안히 나눌 수 있는 멤버들을 신뢰하고,','주훈평'],
+    ['지금의 나를 그대로 봐주면서도 되고 싶은 모습이 될 수 있도록 응원해 주는 사람들이 있기 때문입니다.','조은별'],
+    ['그래서 우리는 종종 농담 삼아, 언젠가 실버타운에 모여 살며 가끔 의견과 시간을 나누자고 이야기합니다.','김지아'],
+    ['독서 모임은 책을 읽고 토론하는 자리라기보다, 나의 감각이 제대로 살아 있는지 검진하는 진료소 같은 곳이 되었습니다.','안예지'],
+    ['노래 하나에 깊이 빠져 편지를 받은 것처럼 음미하게 된 것도 우리 독서 모임 덕입니다.','강세리'],
+    ['우리 모임에는 이미 뛰어난 안목을 가진 스무 쌍의 눈이 있고,','임수빈'],
+    ['우리 멤버라면 서로가 서로에게 좋은 힌트를 줄 수 있을 테니까요.','김도영'],
+    ['이 정도면 이제 취미는 독서모임이라고 자신 있게 말해도 될 것 같습니다.','배윤주'],
+    ['기획자의 독서는 삶을 채우고 의미를 만드는 존재입니다.','송수원']],
+  after:['올 한 해 기획자의 독서에 함께해 주신 멤버 여러분, 진심으로 고맙습니다.']};
+// 행사 뒤 멤버에게 보내는 판: 인트로의 문장 수·고른 문장 수는 이 페이지 문장 목록 기준
+END.after=['올 한 해 기획자의 독서에 함께해 주신 멤버 여러분, 진심으로 고맙습니다.'];
+const QUOTES=window.CLOSING_QUOTES.filter(q=>q.on!==false);
+const QUOTE_SEC=8;          // 한 문장이 맨 앞에 머무는 시간(초)
+const qKey=q=>q.name+'|'+q.text.slice(0,30);
+const qOn=()=>true;
+const now=()=>Date.now();
+let S={mode:'end',theme:'light',end:{intro:true,step:0,t0:null}};
+const qRank=q=>{let h=2166136261;for(const c of qKey(q))h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>13;h=Math.imul(h,0x5bd1e995);return (h^h>>>15)>>>0};
+let playMemo={sig:null,list:[]};
+function playList(){
+  const sel=QUOTES.filter(qOn),sig=sel.map(qKey).join('\n');if(sig===playMemo.sig)return playMemo.list;
+  const pool=sel.slice().sort((a,b)=>qRank(a)-qRank(b)),out=[];
+  // 한 사람의 문장이 한 바퀴 안에 고르게 흩어지게: 사람마다 k개를 0~1 사이에 1/k 간격으로 놓고(시작점은 사람마다 해시로 다르게),
+  // 조금씩 흔든 뒤 그 자리 순서대로 줄 세운다. 그다음 바로 앞과 같은 사람·같은 달이면 가까운 뒤 문장과 자리를 바꾼다
+  const R=x=>qRank(x)/4294967296,by={};pool.forEach(q=>(by[q.name]=by[q.name]||[]).push(q));
+  const pos=new Map();Object.values(by).forEach(a=>{const k=a.length,off=R({name:a[0].name,text:'#'});a.forEach((q,i)=>pos.set(q,((i+off+(R(q)-.5)*.5)/k+1)%1))});
+  out.push(...pool.sort((a,b)=>pos.get(a)-pos.get(b)));
+  // 빔에는 세 줄이 같이 보이니까, 두 칸 앞까지 같은 사람·같은 달이 없게 (맨 끝은 다시 맨 앞으로 이어지니 그것도 같이 본다)
+  const n=out.length,hit=(q,p)=>p&&p!==q&&(p.name===q.name||p.m===q.m),bad=(q,i)=>hit(q,out[(i-1+n)%n])||hit(q,out[(i-2+n)%n]);
+  for(let i=0;i<n;i++){if(!bad(out[i],i))continue;
+    for(let d=1;d<8&&i+d<n;d++){if(!bad(out[i+d],i)){out.splice(i,0,out.splice(i+d,1)[0]);break}}}
+  playMemo={sig,list:out};return out}
+const END_COL=END.colophon.length+1;   // 왼쪽 기록 줄(독후감·문장·글자·함께 쓴 사람)도 → 로 한 줄씩 (12-04 피드백)
+const END_STEPS=END_COL+END.prose.length+END.after.length;   // 인트로에서 → 로 하나씩 보일 줄 수 (마지막 감사 인사까지)
+const endIdx=()=>{const e=S.end||{},n=playList().length;if(!n)return 0;return (e.t0==null?0:Math.floor((now()-e.t0)/1000/QUOTE_SEC))%n};
+const qLines=(q,brk)=>(q.w||q.text).split('|').map((t,i)=>(i?(brk&&brk.includes(i)?'<br>':' '):'')+`<span class="sg">${esc(t)}</span>`).join('');
+const qBrkCache={};
+var qBreaks=function(q,box){const k=qKey(q)+'|'+box.clientWidth;if(qBrkCache[k])return qBrkCache[k];
+  const t=document.createElement('div');t.className='eq cur';t.style.cssText=`position:absolute;visibility:hidden;left:0;top:0;width:${box.clientWidth}px`;
+  t.innerHTML=`<p>${qLines(q)}</p>`;box.appendChild(t);const p=t.querySelector('p'),sg=[...t.querySelectorAll('.sg')],out=[];
+  // 한 줄로 늘어놓았을 때 폭이 조금(18%까지)만 넘치면 줄바꿈 없이 글자를 그만큼 줄여서 한 줄로 (12-03 피드백)
+  const avail=p.clientWidth;p.style.whiteSpace='nowrap';p.style.width='max-content';p.style.maxWidth='none';const one=p.getBoundingClientRect().width;p.style.cssText='';
+  if(one<=avail*1.18){t.remove();out.k=one>avail?Math.floor(avail/one*1000)/1000:1;return qBrkCache[k]=out}
+  sg.forEach((x,i)=>{if(i&&x.getBoundingClientRect().top>sg[i-1].getBoundingClientRect().top+2)out.push(i)});t.remove();return qBrkCache[k]=out}
+// 폰 세로 화면: 진행판용 줄바꿈 자리(|)를 쓰지 않고 브라우저가 낱말 단위로 고르게 나눔 — 좁은 폭에선 | 자리가 오히려 외톨이 줄을 만들어서
+const PORTRAIT=matchMedia('(orientation:portrait)');
+const _brk=qBreaks;qBreaks=(q,box)=>PORTRAIT.matches?[]:_brk(q,box);
+let endShown=null,endIntroOn=false;
+var paintEnd=function(){
+  if(S.mode!=='end')return;
+  // 인트로는 켜질 때 한 번만 그린다 — 다시 그리면 글이 나타나는 움직임이 처음부터 다시 돌아서
+  const intro=!!(S.end&&S.end.intro),ei=$('endIntro');
+  if(intro!==endIntroOn){endIntroOn=intro;ei.hidden=!intro;
+    ei.innerHTML=intro?`<div class="ei-top"><span>${END.label}</span></div>
+      <div class="ei-col"><h3>2026<br>기획자의 독서</h3><table>${END.colophon.map(([k,v],i)=>`<tr class="rv" data-rv="${i}"><td>${k}</td><td>${v}</td></tr>`).join('')}<tr class="rv" data-rv="${END_COL-1}"><td>함께 쓴 사람</td><td class="names"><div class="ng">${END.names.map(n=>`<span>${n}</span>`).join('')}<span class="tot">(${END.names.length}명)</span></div></td></tr></table></div><div class="ei-guide"><div class="ei-top"><span>${END.label}</span></div><div class="gt"><p>올 한 해 멤버분들이 써 내려간 ${END.colophon[1][1]}의 문장 중 <span class="gn"></span>개를 골랐습니다.</p><p><span class="hl">우리가 썼던 문장들을 다시 떠올려 볼까요?</span></p></div></div>
+      <div class="ei-after"><div class="ei-prose">${END.prose.map(([t,n,em],i)=>{const k=t.lastIndexOf(' ');return `<span class="rv${em?' em':''}" data-rv="${END_COL+i}">${esc(t.slice(0,k+1))}<span class="nw">${esc(t.slice(k+1))}<small>${esc(n)}</small></span></span>`}).join(' ')}</div>${END.after.map((t,i)=>`<p class="rv" data-rv="${END_COL+END.prose.length+i}"><span class="hl">${esc(t)}</span></p>`).join('')}</div>`:''}
+  if(intro){const st=S.end.step||0;ei.querySelectorAll('[data-rv]').forEach(x=>x.classList.toggle('on',+x.dataset.rv<st));
+    const g=ei.querySelector('.ei-guide');if(g){g.classList.toggle('on',st>END_STEPS);const n=g.querySelector('.gn'),c=String(playList().length);if(n.textContent!==c)n.textContent=c}return}
+  const L=playList();if(!L.length){$('endLines').innerHTML='';endShown=null;return}
+  const i=endIdx(),key=i+'|'+S.theme+'|'+qKey(L[i]);if(key===endShown)return;
+  const box=$('endLines'),before={};const bx0=box.getBoundingClientRect();box.querySelectorAll('.eq').forEach(el=>before[el.dataset.j]={html:el.outerHTML,x:el.getBoundingClientRect().left-bx0.left,y:el.getBoundingClientRect().top-bx0.top,w:el.getBoundingClientRect().width,t:el.getBoundingClientRect().top,fs:parseFloat(getComputedStyle(el.querySelector('p')).fontSize),o:getComputedStyle(el).opacity});
+  const N=L.length,BACK=2,show=[];for(let k=Math.min(BACK,N-1);k>=0;k--)show.push((i-k+N)%N);
+  box.innerHTML=show.map((j,n)=>{const q=L[j],age=show.length-1-n;
+    return `<div class="eq${age===0?' cur':''}${endShown!=null&&age===0?' new':''}" data-j="${esc(qKey(q))}" style="opacity:${[1,.42,.26,.16,.1][age]}">${(b=>`<p${b.k?` class="one" style="--k:${b.k}"`:''}>${qLines(q,b)}</p>`)(qBreaks(q,box))}<small>${q.m}월 · ${esc(q.book)} · ${esc(q.name)}</small></div>`}).join('');
+  // 한 줄로 줄인 문장(p.one)이 그래도 오른쪽 끝을 넘으면 넘친 만큼 더 줄인다 — 재 둔 값이 글꼴을 다 받기 전 것이거나 반올림으로 몇 px 넘치는 일이 있어서 (12-05 피드백: 문장 잘림)
+  box.querySelectorAll('.eq.cur p.one').forEach(p=>{const lim=box.clientWidth*.985,w=p.scrollWidth;
+    if(w>lim){const k=parseFloat(p.style.getPropertyValue('--k'))||1;p.style.setProperty('--k',Math.floor(k*lim/w*1000)/1000);const q=L[i];const c=qBrkCache[qKey(q)+'|'+box.clientWidth];if(c)c.k=parseFloat(p.style.getPropertyValue('--k'))}});
+  // 남아 있는 줄은 원래 자리에서 새 자리로 미끄러지게
+  // 위로 밀려 잘리는 줄은 아예 숨김 (윗줄 제목 밑에 반쯤 걸려 보이지 않게)
+  const top=box.getBoundingClientRect().top;
+  box.querySelectorAll('.eq').forEach(el=>{if(el.getBoundingClientRect().top<top)el.style.visibility='hidden'});
+  // 넘어가는 움직임 (12-04 피드백: 어색함 → 다시 짬). 모든 줄이 같은 곡선·같은 시간으로 함께 움직인다
+  //  - 남는 줄: 원래 자리·흐림에서 새 자리·흐림으로 미끄러짐
+  //  - 작아지는 앞 줄: 크고 굵은 옛 모습(복사본)은 작아지며 사라지고, 새 모습은 그 위에서 같이 작아지며 나타남(굵기가 툭 바뀌지 않게)
+  //  - 밀려 빠지는 맨 윗줄: 바로 아래 줄과 같이 위로 밀리며 흐려짐
+  //  - 새 줄: 앞 줄이 비켜나는 동안 아래에서 떠오름(.eq.new)
+  if(endShown!=null){
+    const DUR=1500,EASE='cubic-bezier(.33,0,.15,1)',fsOf=el=>parseFloat(getComputedStyle(el.querySelector('p')).fontSize);
+    const ghost=b=>{const g=document.createElement('div');g.innerHTML=b.html;const el=g.firstChild;el.classList.remove('new');
+      Object.assign(el.style,{position:'absolute',left:b.x+'px',top:b.y+'px',width:b.w+'px',margin:0,pointerEvents:'none',transformOrigin:'0 0',visibility:''});box.appendChild(el);return el};
+    let lift=null;
+    box.querySelectorAll('.eq').forEach(el=>{const b=before[el.dataset.j];if(!b)return;
+      const d=b.t-el.getBoundingClientRect().top,k=b.fs/fsOf(el),o=getComputedStyle(el).opacity;if(lift==null)lift=d;
+      el.style.transformOrigin='0 0';
+      if(Math.abs(k-1)>.01){
+        if(b.y>=0)ghost(b).animate([{transform:'none',opacity:b.o},{opacity:0,offset:.5},{transform:`translateY(${-d}px) scale(${1/k})`,opacity:0}],{duration:DUR,easing:EASE,fill:'forwards'}).finished.then(a=>a.effect.target.remove());
+        el.animate([{transform:`translateY(${d}px) scale(${k})`,opacity:0},{opacity:o,offset:.5},{transform:'none',opacity:o}],{duration:DUR,easing:EASE});   // 복사본과 같은 시간·같은 곡선으로 움직이고 흐림만 엇갈림
+      }else if(d)el.animate([{transform:`translateY(${d}px)`,opacity:b.o},{transform:'none',opacity:o}],{duration:DUR,easing:EASE});
+    });
+    Object.entries(before).forEach(([j,b])=>{if(box.querySelector(`.eq[data-j="${CSS.escape(j)}"]`)||b.y<0)return;
+      ghost(b).animate([{transform:'none',opacity:b.o},{transform:`translateY(${-(lift||0)}px)`,opacity:0}],{duration:DUR*.7,easing:EASE,fill:'forwards'}).finished.then(a=>a.effect.target.remove())});
+  }
+  endShown=key;
+}
+$('endLbl').textContent=END.label;$('endFoot').textContent=END.foot;
+// 진행판에서는 진행자가 → 로 넘겼던 것을 저절로. 화면을 누르거나 → / 스페이스로 바로 다음으로
+const STEP_MS=i=>i<END_COL?1400:i<END_COL+END.prose.length?3600:4200;   // 기록 줄은 빠르게, 줄글은 읽을 만큼
+let timer=0;
+function schedule(){clearTimeout(timer);const e=S.end;if(!e.intro)return;
+  const st=e.step||0,ms=st===0?1600:st<END_STEPS?STEP_MS(st-1):st===END_STEPS?5200:6500;
+  timer=setTimeout(next,ms)}
+function next(){const e=S.end;
+  if(e.intro){if((e.step||0)<=END_STEPS)e.step=(e.step||0)+1;else{e.intro=false;e.t0=now()}}
+  else{const into=((now()-e.t0)/1000)%QUOTE_SEC;e.t0-=(QUOTE_SEC-into)*1000}   // 롤링 중: 다음 문장으로
+  paintEnd();schedule()}
+// 폰 세로 화면: 줄글이 시작되면 기록 표를 걷고 줄글을 보임
+const _paint=paintEnd;paintEnd=function(){_paint();const ei=$('endIntro');if(ei)ei.classList.toggle('p2',(S.end.step||0)>END_COL)};
+$('stage').addEventListener('click',next);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '||e.key==='Enter'){e.preventDefault();next()}
+  if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
+// 화면 크기가 바뀌면(폰 돌리기 등) 재 둔 줄바꿈을 버리고 다시 그림
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{for(const k in qBrkCache)delete qBrkCache[k];endShown=null;endIntroOn=!S.end.intro;paintEnd()},150)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{for(const k in qBrkCache)delete qBrkCache[k];endShown=null;paintEnd()});
+paintEnd();schedule();
+setInterval(paintEnd,250);
+</script>
+</body>
+</html>
