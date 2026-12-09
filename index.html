@@ -162,7 +162,7 @@ function playList(){
 const END_COL=END.colophon.length+1;   // 왼쪽 기록 줄(독후감·문장·글자·함께 쓴 사람)도 → 로 한 줄씩 (12-04 피드백)
 const END_STEPS=END_COL+END.prose.length+END.after.length;   // 인트로에서 → 로 하나씩 보일 줄 수 (마지막 감사 인사까지)
 const endIdx=()=>{const e=S.end||{},n=playList().length;if(!n)return 0;return (e.t0==null?0:Math.floor((now()-e.t0)/1000/QUOTE_SEC))%n};
-const qLines=(q,brk)=>(q.w||q.text).split('|').map((t,i)=>(i?(brk&&brk.includes(i)?'<br>':' '):'')+`<span class="sg">${esc(t)}</span>`).join('');
+const qLines=(q,brk)=>(q.w||q.text).split('|').map((t,i)=>(i?(brk&&brk.includes(i)?'<br>':' '):'')+`<span class="sg">${esc(t).replace(/([’”])(?=[가-힣])/g,'$1\u2060')}</span>`).join('');
 const qBrkCache={};
 var qBreaks=function(q,box){const k=qKey(q)+'|'+box.clientWidth;if(qBrkCache[k])return qBrkCache[k];
   const t=document.createElement('div');t.className='eq cur';t.style.cssText=`position:absolute;visibility:hidden;left:0;top:0;width:${box.clientWidth}px`;
