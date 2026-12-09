@@ -78,7 +78,10 @@ body.screen{background:var(--desk) var(--grain);overflow:hidden;display:grid;pla
 .stage{--desk:#EFE4D0;--ink:#540E07;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 body.screen{--desk:#EFE4D0;height:100dvh}
 /* 세로 화면(폰): 16:9 판 대신 화면을 꽉 채우고 글자를 키움. 크기는 그대로 화면 폭(cqw) 기준 */
+.pbr{display:none}
 @media (orientation:portrait){
+  .pbr{display:inline}
+  .end-intro .ei-guide .gt p:first-child{white-space:nowrap}
   .stage{width:100vw;height:100dvh;aspect-ratio:auto;--mt:9cqw;--mx:8cqw;--mb:8cqw}
   .stage .lbl,.lay-end>small{font-size:2.6cqw}
   .end-lines{gap:5cqw}
@@ -107,7 +110,7 @@ body.screen{--desk:#EFE4D0;height:100dvh}
   .end-intro .ei-prose small{font-size:2.2cqw}
   .end-intro .ei-after p{font-size:4.4cqw;margin-bottom:0}
   .end-intro .ei-guide{padding-bottom:calc(var(--mt) + 8cqw)}
-  .end-intro .ei-guide .gt{font-size:5.6cqw}
+  .end-intro .ei-guide .gt{font-size:4.9cqw}
   .end-intro .ei-guide p{margin-bottom:4cqw}
 }
 </style>
@@ -185,7 +188,7 @@ var paintEnd=function(){
   const intro=!!(S.end&&S.end.intro),ei=$('endIntro');
   if(intro!==endIntroOn){endIntroOn=intro;ei.hidden=!intro;
     ei.innerHTML=intro?`<div class="ei-top"><span>${END.label}</span></div>
-      <div class="ei-col"><h3>2026<br>기획자의 독서</h3><table>${END.colophon.map(([k,v],i)=>`<tr class="rv" data-rv="${i}"><td>${k}</td><td>${v}</td></tr>`).join('')}<tr class="rv" data-rv="${END_COL-1}"><td>함께 쓴 사람</td><td class="names"><div class="ng">${END.names.map(n=>`<span>${n}</span>`).join('')}<span class="tot">(${END.names.length}명)</span></div></td></tr></table></div><div class="ei-guide"><div class="ei-top"><span>${END.label}</span></div><div class="gt"><p>${nb('올 한 해 멤버분들이 써 내려간 '+END.colophon[1][1]+'의 문장 중 ')}<span class="gn"></span>개를 골랐습니다.</p><p><span class="hl">우리가 썼던 문장들을 다시 떠올려 볼까요?</span></p></div></div>
+      <div class="ei-col"><h3>2026<br>기획자의 독서</h3><table>${END.colophon.map(([k,v],i)=>`<tr class="rv" data-rv="${i}"><td>${k}</td><td>${v}</td></tr>`).join('')}<tr class="rv" data-rv="${END_COL-1}"><td>함께 쓴 사람</td><td class="names"><div class="ng">${END.names.map(n=>`<span>${n}</span>`).join('')}<span class="tot">(${END.names.length}명)</span></div></td></tr></table></div><div class="ei-guide"><div class="ei-top"><span>${END.label}</span></div><div class="gt"><p>올 한 해 멤버분들이 써 내려간 <br class="pbr">${END.colophon[1][1]}의 문장 중 <span class="gn"></span>개를 골랐습니다.</p><p><span class="hl">우리가 썼던 문장들을 다시 떠올려 볼까요?</span></p></div></div>
       <div class="ei-after"><div class="ei-prose">${END.prose.map(([t,n,em],i)=>{const k=t.lastIndexOf(' ');return `<span class="rv${em?' em':''}" data-rv="${END_COL+i}">${esc(nb(t.slice(0,k+1)))}<span class="nw">${esc(t.slice(k+1))}<small>${esc(n)}</small></span></span>`}).join(' ')}</div>${END.after.map((t,i)=>`<p class="rv" data-rv="${END_COL+END.prose.length+i}"><span class="hl">${esc(t)}</span></p>`).join('')}</div>`:''}
   if(intro){const st=S.end.step||0;ei.querySelectorAll('[data-rv]').forEach(x=>x.classList.toggle('on',+x.dataset.rv<st));
     const g=ei.querySelector('.ei-guide');if(g){g.classList.toggle('on',st>END_STEPS);const n=g.querySelector('.gn'),c=String(playList().length);if(n.textContent!==c)n.textContent=c}return}
