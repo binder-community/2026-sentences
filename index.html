@@ -79,11 +79,11 @@ body.screen{background:var(--desk) var(--grain);overflow:hidden;display:grid;pla
 body.screen{--desk:#EFE4D0;height:100dvh}
 /* 세로 화면(폰): 16:9 판 대신 화면을 꽉 채우고 글자를 키움. 크기는 그대로 화면 폭(cqw) 기준 */
 @media (orientation:portrait){
-  .stage{width:100vw;height:100dvh;aspect-ratio:auto;--mt:9cqw;--mx:8cqw;--mb:9cqw}
+  .stage{width:100vw;height:100dvh;aspect-ratio:auto;--mt:9cqw;--mx:8cqw;--mb:8cqw}
   .stage .lbl,.lay-end>small{font-size:2.6cqw}
   .end-lines{gap:5cqw}
-  .eq p{font-size:calc(4.4cqw*var(--k,1));max-width:none}
-  .eq.cur p{font-size:calc(6.2cqw*var(--k,1))}
+  .eq p{font-size:calc(4cqw*var(--k,1));max-width:none}
+  .eq.cur p{font-size:calc(5.4cqw*var(--k,1))}
   .eq .sg{white-space:normal}   /* 폰 폭에선 한 덩어리가 한 줄보다 긴 문장이 있어서, 덩어리 안에서도 줄을 바꿈(낱말 단위) */
   .eq small{font-size:2.6cqw;margin-top:1.4cqw}
   .eq.cur small{font-size:2.9cqw;padding:0 1.2cqw}
@@ -91,7 +91,7 @@ body.screen{--desk:#EFE4D0;height:100dvh}
   /* 폰 세로 화면엔 기록 표와 줄글이 한 번에 안 들어가서, 같은 자리에 차례로 (표 → 줄글) */
   .end-intro{display:block;overflow:hidden}
   .end-intro .ei-top{font-size:2.6cqw}
-  .end-intro .ei-col,.end-intro .ei-after{position:absolute;left:var(--mx);right:var(--mx);top:calc(var(--mt) + 8cqw);bottom:var(--mb);display:flex;flex-direction:column;justify-content:flex-end;transition:filter 1.2s ease}
+  .end-intro .ei-col,.end-intro .ei-after{position:absolute;left:var(--mx);right:var(--mx);top:calc(var(--mt) + 8cqw);bottom:calc(var(--mt) + 8cqw);display:flex;flex-direction:column;justify-content:center;transition:filter 1.2s ease}
   .end-intro.p2 .ei-col,.end-intro:not(.p2) .ei-after{filter:opacity(0)}
   .end-intro h3{font-size:8cqw;margin-bottom:4cqw}
   .end-intro table{font-size:3.2cqw}
@@ -99,13 +99,15 @@ body.screen{--desk:#EFE4D0;height:100dvh}
   .end-intro tr:first-child td{border-top-width:.25cqw}
   .end-intro td:first-child{width:22cqw}
   .end-intro td.names{padding-left:4cqw}
-  .end-intro td.names .ng{grid-template-columns:repeat(4,1fr);column-gap:2cqw}
+  .end-intro td.names .ng{grid-template-columns:repeat(4,max-content);justify-content:space-between;column-gap:2cqw}
   .end-intro td.names .tot{display:none}
-  .end-intro .ei-after{border-left:0;padding-left:0;justify-content:flex-end}
+  .end-intro .ei-after{border-left:0;padding-left:0;justify-content:center}
+  .end-intro .ei-col,.end-intro .ei-after{align-self:stretch}
   .end-intro .ei-prose{font-size:3.5cqw;line-height:1.8;margin-bottom:4cqw}
   .end-intro .ei-prose small{font-size:2.2cqw}
   .end-intro .ei-after p{font-size:4.4cqw;margin-bottom:0}
-  .end-intro .ei-guide .gt{font-size:6.6cqw;margin:auto 0 0}
+  .end-intro .ei-guide{padding-bottom:calc(var(--mt) + 8cqw)}
+  .end-intro .ei-guide .gt{font-size:5.6cqw}
   .end-intro .ei-guide p{margin-bottom:4cqw}
 }
 </style>
