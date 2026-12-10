@@ -8,6 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <meta property="og:title" content="2026 기획자의 독서">
 <meta property="og:description" content="올해 우리가 쓴 문장">
+<script>try{var _t=localStorage.getItem('closing-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=_t}catch(e){console.warn('테마 읽기 실패',e)}</script>
 <link rel="stylesheet" href="assets/fonts.css">
 <style>
 :root{
@@ -79,6 +80,11 @@ body.screen{background:var(--desk) var(--grain);overflow:hidden;display:grid;pla
 .end-foot span{opacity:.7}   /* 맨 위 '2026 기획자의 독서'와 같은 흐린 글자 (12-05 피드백). 선은 그대로 진하게 */
 .stage{--desk:#EFE4D0;--ink:#540E07;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 body.screen{--desk:#EFE4D0;height:100dvh}
+html[data-theme=dark] .stage,html[data-theme=dark] body.screen{--desk:#1C1411;--ink:#EFE4D0}
+.tbtn{position:absolute;top:var(--mt);right:var(--mx);z-index:5;background:none;border:0;padding:0;color:inherit;cursor:pointer;font-family:var(--f-mono);font-weight:600;font-size:1.1cqw;letter-spacing:.14em;opacity:.3;transition:opacity .2s}
+.tbtn:hover{opacity:.75}
+.tbtn b{font-weight:600;text-decoration:underline;text-underline-offset:.3em}
+@media (orientation:portrait){.tbtn{display:none}}
 /* 세로 화면(폰): 16:9 판 대신 화면을 꽉 채우고 글자를 키움. 크기는 그대로 화면 폭(cqw) 기준 */
 .pbr{display:none}
 @media (orientation:portrait){
@@ -122,6 +128,7 @@ body.screen{--desk:#EFE4D0;height:100dvh}
 </head>
 <body class="screen">
 <div class="stage" id="stage" data-theme="light">
+  <button class="tbtn" id="themeBtn" tabindex="-1" aria-label="라이트·다크 바꾸기"></button>
   <div class="layer lay-end" id="L-end"><div class="end-intro" id="endIntro" hidden></div><small id="endLbl"></small><div class="end-lines" id="endLines"></div><div class="end-foot"><span id="endFoot"></span></div></div>
 </div>
 <script src="quotes.js"></script>
@@ -261,6 +268,12 @@ let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{for(
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{for(const k in qBrkCache)delete qBrkCache[k];endShown=null;paintEnd()});
 paintEnd();schedule();
 setInterval(paintEnd,250);
+(()=>{const q=matchMedia('(prefers-color-scheme:dark)'),st=document.getElementById('stage'),btn=document.getElementById('themeBtn'),KEY='closing-theme';
+  const saved=()=>{try{return localStorage.getItem(KEY)}catch(e){console.warn('테마 읽기 실패',e);return null}};
+  const cur=()=>saved()||(q.matches?'dark':'light');
+  const ap=()=>{const t=cur();S.theme=t;document.documentElement.dataset.theme=t;st.dataset.theme=t;btn.innerHTML=t==='dark'?'라이트 · <b>다크</b>':'<b>라이트</b> · 다크';endShown=null;try{paintEnd()}catch(e){console.warn('테마 전환 중 다시 그리기 실패',e)}};
+  btn.addEventListener('click',e=>{e.stopPropagation();try{localStorage.setItem(KEY,cur()==='dark'?'light':'dark')}catch(err){console.warn('테마 저장 실패',err)}ap()});
+  ap();q.addEventListener('change',()=>{if(!saved())ap()})})();
 </script>
 </body>
 </html>
