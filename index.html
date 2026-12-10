@@ -151,7 +151,8 @@ const qKey=q=>q.name+'|'+q.text.slice(0,30);
 const qOn=()=>true;
 const now=()=>Date.now();
 let S={mode:'end',theme:'light',end:{intro:true,step:0,t0:null}};
-const qRank=q=>{let h=2166136261;for(const c of qKey(q))h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>13;h=Math.imul(h,0x5bd1e995);return (h^h>>>15)>>>0};
+const SALT=(crypto.getRandomValues(new Uint32Array(1))[0])|0;
+const qRank=q=>{let h=2166136261^SALT;for(const c of qKey(q))h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>13;h=Math.imul(h,0x5bd1e995);return (h^h>>>15)>>>0};
 let playMemo={sig:null,list:[]};
 function playList(){
   const sel=QUOTES.filter(qOn),sig=sel.map(qKey).join('\n');if(sig===playMemo.sig)return playMemo.list;
