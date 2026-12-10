@@ -82,6 +82,7 @@ body.screen{--desk:#EFE4D0;height:100dvh}
 /* 세로 화면(폰): 16:9 판 대신 화면을 꽉 채우고 글자를 키움. 크기는 그대로 화면 폭(cqw) 기준 */
 .pbr{display:none}
 @media (orientation:portrait){
+  .eq .sg{display:inline-block;max-width:100%;vertical-align:top}
   .pbr{display:inline}
   .end-intro .ei-guide .gt p:first-child{white-space:nowrap}
   .stage{width:100vw;height:100dvh;aspect-ratio:auto;--mt:9cqw;--mx:8cqw;--mb:8cqw}
@@ -173,8 +174,8 @@ function playList(){
 const END_COL=END.colophon.length+1;   // 왼쪽 기록 줄(독후감·문장·글자·함께 쓴 사람)도 → 로 한 줄씩 (12-04 피드백)
 const END_STEPS=END_COL+END.prose.length+END.after.length;   // 인트로에서 → 로 하나씩 보일 줄 수 (마지막 감사 인사까지)
 const endIdx=()=>{const e=S.end||{},n=playList().length;if(!n)return 0;return (e.t0==null?0:Math.floor((now()-e.t0)/1000/QUOTE_SEC))%n};
-const nbq=s=>s.replace(/(\S)\s(?=[건게걸거수것뒤때등줄채듯데바뿐]([\s.,?!’”]|$))/g,'$1\u00a0');
-const qLinesP=q=>`<span class="sg">${nbq(esc((q.w||q.text).split('|').join(' '))).replace(/([’”])(?=[가-힣])/g,'$1\u2060')}</span>`;
+const nbq=s=>nb(s).replace(/(\S)\s(?=[건게걸거수것뒤때등줄채듯데바뿐]([\s.,?!’”]|$))/g,'$1\u00a0');
+const qLinesP=q=>(q.w||q.text).split('|').map(t=>`<span class="sg">${nbq(esc(t)).replace(/([’”])(?=[가-힣])/g,'$1\u2060')}</span>`).join(' ');
 const qLines=(q,brk)=>PORTRAIT.matches?qLinesP(q):qLines0(q,brk);
 const qLines0=(q,brk)=>(q.w||q.text).split('|').map((t,i)=>(i?(brk&&brk.includes(i)?'<br>':' '):'')+`<span class="sg">${esc(t).replace(/([’”])(?=[가-힣])/g,'$1\u2060')}</span>`).join('');
 const nb=s=>s.replace(/(^|\s)([가-힣])\s(?=\S)/g,'$1$2\u00a0').replace(/(\S)\s(?=[수중것뒤때등]([\s.,]|$))/g,'$1\u00a0').replace(/(\d[\d,]*[가-힣]*)\s(?=[가-힣])/g,'$1\u00a0');
@@ -188,7 +189,10 @@ var qBreaks=function(q,box){const k=qKey(q)+'|'+box.clientWidth;if(qBrkCache[k])
   sg.forEach((x,i)=>{if(i&&x.getBoundingClientRect().top>sg[i-1].getBoundingClientRect().top+2)out.push(i)});t.remove();return qBrkCache[k]=out}
 // 폰 세로 화면: 진행판용 줄바꿈 자리(|)를 쓰지 않고 브라우저가 낱말 단위로 고르게 나눔 — 좁은 폭에선 | 자리가 오히려 외톨이 줄을 만들어서
 const PORTRAIT=matchMedia('(orientation:portrait)');
-const _brk=qBreaks;qBreaks=(q,box)=>PORTRAIT.matches?[]:_brk(q,box);
+const _brk=qBreaks,qBrkP={};qBreaks=(q,box)=>{if(!PORTRAIT.matches)return _brk(q,box);const key=qKey(q)+'|'+box.clientWidth;if(qBrkP[key])return qBrkP[key];
+  const t=document.createElement('div');t.className='eq cur';t.style.cssText=`position:absolute;visibility:hidden;left:0;top:0;width:${box.clientWidth}px`;t.innerHTML=`<p>${qLinesP(q)}</p>`;box.appendChild(t);const p=t.querySelector('p');
+  const avail=p.clientWidth;p.style.whiteSpace='nowrap';p.style.width='max-content';p.style.maxWidth='none';const one=p.getBoundingClientRect().width;t.remove();
+  const out=[];if(one<=avail*1.12)out.k=one>avail?Math.floor(avail/one*1000)/1000:1;return qBrkP[key]=out};
 let endShown=null,endIntroOn=false;
 var paintEnd=function(){
   if(S.mode!=='end')return;
