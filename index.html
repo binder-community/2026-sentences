@@ -271,7 +271,7 @@ setInterval(paintEnd,250);
 (()=>{const q=matchMedia('(prefers-color-scheme:dark)'),st=document.getElementById('stage'),btn=document.getElementById('themeBtn'),KEY='closing-theme';
   const saved=()=>{try{return localStorage.getItem(KEY)}catch(e){console.warn('테마 읽기 실패',e);return null}};
   const cur=()=>saved()||(q.matches?'dark':'light');
-  const ap=()=>{const t=cur();S.theme=t;document.documentElement.dataset.theme=t;st.dataset.theme=t;btn.innerHTML=t==='dark'?'라이트 · <b>다크</b>':'<b>라이트</b> · 다크';endShown=null;try{paintEnd()}catch(e){console.warn('테마 전환 중 다시 그리기 실패',e)}};
+  const ap=()=>{const t=cur();S.theme=t;document.documentElement.dataset.theme=t;st.dataset.theme=t;btn.innerHTML=t==='dark'?'Light · <b>Dark</b>':'<b>Light</b> · Dark';endShown=null;try{paintEnd()}catch(e){console.warn('테마 전환 중 다시 그리기 실패',e)}};
   btn.addEventListener('click',e=>{e.stopPropagation();try{localStorage.setItem(KEY,cur()==='dark'?'light':'dark')}catch(err){console.warn('테마 저장 실패',err)}ap()});
   ap();q.addEventListener('change',()=>{if(!saved())ap()})})();
 </script>
